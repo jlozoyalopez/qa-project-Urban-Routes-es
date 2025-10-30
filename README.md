@@ -35,10 +35,13 @@ Este proyecto automatiza el flujo completo de solicitud de un taxi en la aplicac
 ## Estructura del Proyecto
 
 qa-project-Urban-Routes-es/
-├── main.py # Código principal con pruebas y Page Object Model
-├── data.py # Configuración y datos de prueba
-├── README.md # Documentación del proyecto
-└── requirements.txt # Dependencias del proyecto (opcional)
+├── main.py          # Casos de prueba
+├── pages.py         # Page Object Model
+├── locators.py      # Localizadores
+├── helpers.py       # Funciones auxiliares
+├── data.py          # Configuración
+├── README.md        # Documentación
+└── requirements.txt # Dependencias
 
 
 ## Instrucciones de Ejecución
@@ -56,7 +59,7 @@ git clone https://github.com/tu-usuario/qa-project-Urban-Routes-es.git
 cd qa-project-Urban-Routes-es
 
 # Instalar dependencias
-pip install selenium
+pip install selenium pytest
 
 # Ejecutar prueba completa
 python main.py
@@ -64,23 +67,3 @@ python main.py
 # Ejecutar con pytest
 pytest main.py -v
 
-```bash
-# Agregar todos los archivos
-git add .
-
-# Commit final
-git commit -m "Completa proyecto Urban Routes con automatización robusta
-
-- Implementa flujo completo de 10 pasos para solicitud de taxi
-- Page Object Model con localizadores múltiples (ID, CSS, XPath, Class)
-- Verificación telefónica con interceptación automática de código SMS
-- Agregado robusto de tarjeta de crédito con manejo de overlays
-- Preferencias: mensaje conductor, manta/pañuelos, 2 helados
-- Solicitud final y verificación de información del conductor
-- Manejo avanzado de errores y captura de screenshots
-- Documentación completa en README.md con tecnologías y técnicas
-
-Prueba exitosa: 48.55s, todos los pasos completados y verificados"
-
-# Push al repositorio
-git push origin main
