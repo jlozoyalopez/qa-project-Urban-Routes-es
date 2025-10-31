@@ -1,69 +1,39 @@
 # Urban Routes - Automatización de Pruebas
 
 ## Descripción del Proyecto
-Este proyecto automatiza el flujo completo de solicitud de un taxi en la aplicación Urban Routes utilizando Selenium WebDriver con Python. Las pruebas cubren todo el proceso desde la configuración de la ruta hasta la confirmación del conductor asignado, implementando el patrón Page Object Model para un código mantenible y escalable.
+Automatización completa del flujo de solicitud de taxi en Urban Routes implementando **9 pruebas independientes** con Selenium WebDriver y Page Object Model.
 
-## Tecnologías y Técnicas Utilizadas
+## Características Principales
+- ✅ **9 pruebas unitarias independientes** con assertions específicos
+- ✅ **Page Object Model** para código mantenible y reutilizable
+- ✅ **Manejo robusto de elementos dinámicos** y overlays
+- ✅ **Obtención automática de código SMS** desde logs del navegador
+- ✅ **Setup optimizado** - navegador se abre una vez para todas las pruebas
 
-### Tecnologías
-- **Python 3.x** - Lenguaje de programación principal
-- **Selenium WebDriver** - Framework de automatización web
-- **ChromeDriver** - Controlador para navegador Chrome
-- **Pytest** - Framework de testing para ejecución de pruebas
+## Estructura de Pruebas
+1. `test_01_set_route` - Configuración de direcciones
+2. `test_02_select_comfort_rate` - Selección de tarifa Comfort  
+3. `test_03_set_phone_number` - Registro y verificación telefónica
+4. `test_04_add_credit_card` - Configuración de método de pago
+5. `test_05_write_message_for_driver` - Mensaje personalizado
+6. `test_06_add_blanket_and_tissues` - Solicitud de comfort
+7. `test_07_add_ice_cream` - Pedido de complementos
+8. `test_08_request_taxi` - Confirmación de solicitud
+9. `test_09_driver_info_displayed` - Verificación de conductor
 
-### Técnicas y Patrones
-- **Page Object Model (POM)** - Patrón de diseño para organizar selectores y métodos
-- **WebDriverWait** - Esperas explícitas para manejar elementos dinámicos
-- **Manejo de overlays y modales** - Estrategias robustas para interacciones complejas
-- **Captura de screenshots** - Para debugging y documentación de errores
-- **Manejo de logs del navegador** - Para interceptar y obtener códigos SMS automáticamente
-- **Múltiples estrategias de localización** - ID, CSS Selectors, XPath, Class Name
+## Ejecución de Pruebas
+```bash
+# Ejecutar todas las pruebas
+pytest test_urban_routes.py -v
 
-## Funcionalidades Probadas
-
-### Flujo Completo de Solicitud de Taxi
-1. **Configuración de ruta** - Establecer direcciones de origen y destino
-2. **Selección de tarifa** - Elegir la tarifa Comfort específicamente
-3. **Verificación de teléfono** - Ingresar número y confirmar código SMS automáticamente
-4. **Método de pago** - Agregar tarjeta de crédito con validación de CVV
-5. **Preferencias del viaje**:
-   - Mensaje personalizado para el conductor
-   - Solicitud de manta y pañuelos
-   - Pedido de 2 helados
-6. **Solicitud final** - Confirmar el pedido y verificar la asignación del conductor
-
-## Estructura del Proyecto
+# Ejecutar prueba específica
+pytest test_urban_routes.py::TestUrbanRoutes::test_01_set_route -v
 
 qa-project-Urban-Routes-es/
-├── main.py          # Casos de prueba
-├── pages.py         # Page Object Model
-├── locators.py      # Localizadores
-├── helpers.py       # Funciones auxiliares
-├── data.py          # Configuración
-├── README.md        # Documentación
-└── requirements.txt # Dependencias
-
-
-## Instrucciones de Ejecución
-
-### Prerrequisitos
-- Python 3.7 o superior
-- Chrome browser instalado
-- ChromeDriver compatible con tu versión de Chrome
-- Conexión a internet para acceder al servidor de Urban Routes
-
-### Instalación y Configuración
-```bash
-# Clonar el repositorio
-git clone https://github.com/tu-usuario/qa-project-Urban-Routes-es.git
-cd qa-project-Urban-Routes-es
-
-# Instalar dependencias
-pip install selenium pytest
-
-# Ejecutar prueba completa
-python main.py
-
-# Ejecutar con pytest
-pytest main.py -v
+├── test_urban_routes.py  # 9 pruebas independientes
+├── pages.py              # Page Object Model
+├── locators.py           # Localizadores
+├── helpers.py            # Función para código SMS
+├── data.py               # Configuración y URLs
+└── README.md             # Documentación
 
